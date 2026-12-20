@@ -1,10 +1,13 @@
-import { useSyncExternalStore } from "react";
-import { addHistoryEntry, getSnapshot, subscribe } from "../lib/historyStore";
-import type { HistoryEntry } from "../lib/types";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { addHistoryEntry, clearInvalidHistory, getSnapshot, parseHistory, subscribe } from "../lib/historyStore";
 
 export function useHistory() {
   const snapshot = useSyncExternalStore(subscribe, getSnapshot);
-  const history: HistoryEntry[] = snapshot ? JSON.parse(snapshot) : [];
+  const parsed = useMemo(() => parseHistory(snapshot), [snapshot]);
 
-  return [history, addHistoryEntry] as const;
+  useEffect(() => {
+    if (!parsed.success) clearInvalidHistory(snapshot, parsed.error);
+  }, [parsed, snapshot]);
+
+  return [parsed.success ? parsed.data : [], addHistoryEntry] as const;
 }

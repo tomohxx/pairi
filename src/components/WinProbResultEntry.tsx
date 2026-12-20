@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { HiChevronDown, HiChevronUp, HiChevronUpDown } from "react-icons/hi2";
-import type { Tile, HistoryEntry, WinProbResult } from "../lib/types";
+import type { HistoryEntry, WinProbResult } from "../lib/types";
 import { useTranslation } from "react-i18next";
 import { formatShanten } from "../lib/i18n";
 import { TileImage } from "./TileImage";
+import { fromApiTile } from "../lib/winProbApi";
 
 type SnapshotProps = {
   entry: HistoryEntry;
@@ -66,14 +67,6 @@ function Snapshot({ entry }: SnapshotProps) {
     </div>
   );
 }
-
-const fromApiTile = (tile: string): Tile => {
-  return (
-    tile[0] === "r"
-      ? { suit: tile[2], index: 4, isRed: true }
-      : { suit: tile[1], index: Number(tile[0]) - 1, isRed: false }
-  ) as Tile;
-};
 
 const formatProb = (prob: number): string => (prob * 100).toFixed(1);
 const formatScore = (score: number): string => score.toFixed(1);
