@@ -130,8 +130,8 @@ function SortableHeader({ column, label, numeric = false, sortState, onSort }: S
       <button
         type="button"
         onClick={() => onSort(column)}
-        className={`hover:text-text-primary inline-flex items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none ${
-          direction ? "text-teal-400" : "text-text-muted"
+        className={`hover:text-text-primary inline-flex items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+          direction ? "text-accent" : "text-text-muted"
         }`}
       >
         <span>{label}</span>
@@ -170,7 +170,7 @@ function ResultTable({ entry, open }: ResultTableProps) {
 
   return (
     <details open={open} className="group">
-      <summary className="text-text-primary cursor-pointer text-sm font-semibold marker:text-teal-400 focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
+      <summary className="text-text-primary cursor-pointer text-sm font-semibold marker:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
         {t("calculationResults")}
       </summary>
 
@@ -195,16 +195,16 @@ function ResultTable({ entry, open }: ResultTableProps) {
           <div className="flex items-center gap-1">
             <Listbox value={turn} onChange={setTurn}>
               <div className="relative">
-                <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-primary hover:bg-bg-hover border-border-primary relative flex h-7 w-24 items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
+                <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-24 items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
                   <span>{t("turn", { turn })}</span>
                   <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-1 size-4" />
                 </ListboxButton>
-                <ListboxOptions className="bg-bg-primary border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
+                <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
                   {Array.from({ length: entry.tMax + 1 }, (_, value) => (
                     <ListboxOption
                       key={value}
                       value={value}
-                      className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-teal-400 focus:text-zinc-950 focus:hover:bg-teal-400 focus:hover:text-zinc-950 data-selected:bg-teal-400 data-selected:text-zinc-950 data-selected:hover:bg-teal-400 data-selected:hover:text-zinc-950"
+                      className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-accent focus:text-zinc-950 focus:hover:bg-accent focus:hover:text-zinc-950 data-selected:bg-accent data-selected:text-zinc-950 data-selected:hover:bg-accent data-selected:hover:text-zinc-950"
                     >
                       {t("turn", { turn: value })}
                     </ListboxOption>
@@ -284,12 +284,12 @@ export function WinProbResultEntry({ entry, isLatest }: WinProbResultEntryProps)
 
       {entry.status === "pending" ? (
         <div className="text-text-primary flex min-h-36 flex-col items-center justify-center gap-3 text-sm">
-          <ClipLoader color="var(--color-teal-400)" size={28} />
+          <ClipLoader color="var(--color-accent)" size={28} />
           <p>{t("calculating")}</p>
         </div>
       ) : null}
 
-      {entry.status === "error" ? <p className="text-sm text-rose-300">{t("error")}</p> : null}
+      {entry.status === "error" ? <p className="text-error text-sm">{t("error")}</p> : null}
 
       {entry.status === "success" ? <ResultTable entry={entry} open={isLatest} /> : null}
     </article>

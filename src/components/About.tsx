@@ -54,7 +54,7 @@ export function About({ open, onClose }: AboutProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-text-primary hover:bg-bg-hover border-border-primary grid size-9 place-items-center rounded border transition focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none"
+                  className="text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary grid size-9 place-items-center rounded border transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                 >
                   <IoClose />
                 </button>
@@ -67,7 +67,7 @@ export function About({ open, onClose }: AboutProps) {
                     <dd>
                       <Link
                         href={import.meta.env.VITE_ALGORITHM_REFERENCE_URL}
-                        className="text-teal-400 underline underline-offset-2"
+                        className="text-accent underline underline-offset-2"
                       >
                         tomohxx/mahjong-algorithm-book
                       </Link>
@@ -78,7 +78,7 @@ export function About({ open, onClose }: AboutProps) {
                     <dd>
                       <Link
                         href={import.meta.env.VITE_TILE_IMAGE_SOURCE_URL}
-                        className="text-teal-400 underline underline-offset-2"
+                        className="text-accent underline underline-offset-2"
                       >
                         FluffyStuff/riichi-mahjong-tiles
                       </Link>
@@ -91,13 +91,13 @@ export function About({ open, onClose }: AboutProps) {
                 <div className="flex items-center gap-2">
                   <Link
                     href={import.meta.env.VITE_GITHUB_REPOSITORY_URL}
-                    className="text-text-primary hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none"
+                    className="text-text-primary bg-bg-button hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
                     <FaGithub aria-hidden="true" className="size-5" />
                   </Link>
                   <Link
                     href={import.meta.env.VITE_CONTACT_X_URL}
-                    className="text-text-primary hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none"
+                    className="text-text-primary bg-bg-button hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
                     <FaXTwitter aria-hidden="true" className="size-5" />
                   </Link>

@@ -74,7 +74,7 @@ export function ResultArea({ pairiArray, tileLimits, numMelds, fourTileSevenPair
   } catch {
     return (
       <section className="text-text-primary flex self-start">
-        <p className="text-sm text-rose-300">{t("error")}</p>
+        <p className="text-error text-sm">{t("error")}</p>
       </section>
     );
   }

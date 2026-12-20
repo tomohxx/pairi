@@ -33,7 +33,7 @@ export function DisplayArea({ handState: { tiles, melds }, onRemoveTile, onRemov
                 key={meldIndex}
                 type="button"
                 onClick={() => onRemoveMeld(meldIndex)}
-                className="flex shrink-0 items-end gap-px focus-visible:ring-2 focus-visible:ring-teal-400/80 focus-visible:outline-none"
+                className="flex shrink-0 items-end gap-px focus-visible:ring-2 focus-visible:ring-accent/80 focus-visible:outline-none"
               >
                 {meld.tiles.map((tile, tileIndex) => (
                   <TileImage

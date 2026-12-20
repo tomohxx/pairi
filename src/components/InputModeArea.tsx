@@ -55,8 +55,8 @@ export function InputModeArea({
               disabled
                 ? "text-text-disabled border-border-muted cursor-not-allowed"
                 : selected
-                  ? "bg-bg-selected border-border-selected text-zinc-950"
-                  : "text-text-primary hover:text-text-primary hover:bg-bg-hover border-border-primary"
+                  ? "bg-bg-selected border-border-selected text-text-selected"
+                  : "text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary"
             }`}
           >
             {mode.label}
@@ -70,7 +70,7 @@ export function InputModeArea({
         onClick={onClear}
         className={`rounded border px-1 py-1 text-sm font-semibold transition-colors sm:px-3 ${
           canClear
-            ? "text-text-primary hover:text-text-primary hover:bg-bg-hover border-border-primary"
+            ? "text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary"
             : "text-text-disabled border-border-muted cursor-not-allowed"
         } `}
       >

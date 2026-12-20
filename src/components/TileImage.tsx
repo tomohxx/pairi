@@ -37,8 +37,8 @@ export function TileImage({
   rotateLeft = false,
 }: TileImageProps) {
   const imageSizeClass = rotateLeft ? tileImageClassBySize.compact : tileImageClassBySize[size];
-  const backgroundClass = faceDown ? "" : "bg-zinc-200";
-  const tileClassName = `block shrink-0 overflow-hidden rounded border border-zinc-200/85 w-auto ${imageSizeClass} ${className ? className : backgroundClass}`;
+  const backgroundClass = faceDown ? "" : "bg-zinc-100";
+  const tileClassName = `block shrink-0 overflow-hidden rounded border border-zinc-300 light:shadow-sm w-auto ${imageSizeClass} ${className ? className : backgroundClass}`;
   const positionedTileClassName = rotateLeft
     ? `absolute left-0 origin-top-left -rotate-90 ${compactRotatedTileClass.offset} ${tileClassName}`
     : tileClassName;
