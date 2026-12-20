@@ -1,4 +1,5 @@
 import type { Tile } from "../lib/types";
+import { useTranslation } from "react-i18next";
 import { TileButton } from "./TileButton";
 
 type DoraIndicatorsAreaProps = {
@@ -7,10 +8,11 @@ type DoraIndicatorsAreaProps = {
 };
 
 export function DoraIndicatorsArea({ doraIndicators, onRemoveDoraIndicator }: DoraIndicatorsAreaProps) {
+  const { t } = useTranslation();
   return (
     <div>
       <div className="flex items-center justify-between gap-4 pb-3">
-        <h2 className="font-display text-text-primary font-semibold">ドラ表示牌</h2>
+        <h2 className="font-display text-text-primary font-semibold">{t("inputModes.doraIndicator")}</h2>
       </div>
 
       <div className="min-h-8 sm:min-h-12">
@@ -22,7 +24,7 @@ export function DoraIndicatorsArea({ doraIndicators, onRemoveDoraIndicator }: Do
           </div>
         ) : (
           <div className="text-text-muted bg-bg-primary border-border-primary flex min-h-8 items-center justify-center rounded border border-dashed px-3 text-center text-sm leading-7 sm:min-h-12">
-            ドラ表示牌モードから牌を選ぶと、ここに表示されます
+            {t("emptyDora")}
           </div>
         )}
       </div>

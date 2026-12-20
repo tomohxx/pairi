@@ -1,4 +1,5 @@
 import { useState, useReducer } from "react";
+import { useTranslation } from "react-i18next";
 import { InputTileArea } from "./components/InputTileArea";
 import { DisplayArea } from "./components/DisplayArea";
 import { CalculationOptions } from "./components/CalculationOptions";
@@ -60,6 +61,7 @@ const MAX_MELD_COUNT = 4;
 const MAX_DORA_INDICATOR_COUNT = 5;
 
 function App() {
+  const { t } = useTranslation();
   const [handState, dispatch] = useReducer(reducer, clear());
   const [doraIndicators, setDoraIndicators] = useState<Tile[]>([]);
   const [inputMode, setInputMode] = useState<InputMode>("hand");
@@ -157,7 +159,7 @@ function App() {
     <>
       <Header onHistoryOpen={() => setIsDrawerOpen(true)} onAboutOpen={() => setIsAboutOpen(true)} />
       <main className="mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-380 min-w-0 items-stretch px-4 py-6 lg:px-8">
-        <section className="grid min-h-0 w-full min-w-0 gap-6 lg:grid-cols-[max-content_minmax(24rem,1fr)]">
+        <section className="grid min-h-0 w-full min-w-0 gap-6 lg:grid-cols-[36rem_minmax(21rem,1fr)]">
           <div className="flex min-h-0 min-w-0 flex-col gap-4">
             <CalculationOptions
               useRed={useRed}
@@ -213,7 +215,7 @@ function App() {
 
             <div className="text-text-primary flex min-h-0 flex-col">
               <div className="shrink-0 pb-3">
-                <h2 className="font-display text-text-primary font-semibold">牌入力</h2>
+                <h2 className="font-display text-text-primary font-semibold">{t("tileInput")}</h2>
               </div>
 
               <InputModeArea
@@ -274,7 +276,7 @@ function App() {
               <WinProbResultEntry key={index} entry={entry} isLatest={index === history.length - 1} />
             ))
           ) : (
-            <p className="text-text-muted py-8 text-center text-sm">履歴はありません</p>
+            <p className="text-text-muted py-8 text-center text-sm">{t("emptyHistory")}</p>
           )}
         </div>
       </Drawer>

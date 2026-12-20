@@ -2,6 +2,7 @@ import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from "@
 import { FaGithub, FaXTwitter } from "react-icons/fa6";
 import { IoClose } from "react-icons/io5";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 type AboutProps = {
   open: boolean;
@@ -23,6 +24,7 @@ function Link({ href, className, children }: LinkProps) {
 }
 
 export function About({ open, onClose }: AboutProps) {
+  const { t } = useTranslation();
   return (
     <Transition show={open}>
       <Dialog onClose={onClose} className="relative z-50">
@@ -48,7 +50,7 @@ export function About({ open, onClose }: AboutProps) {
           >
             <DialogPanel className="border-border-primary bg-bg-primary flex max-h-[calc(100svh-2rem)] w-full max-w-lg flex-col overflow-y-auto rounded-lg border shadow-2xl">
               <div className="border-border-muted flex min-h-14 shrink-0 items-center justify-between border-b px-4">
-                <DialogTitle className="font-display text-text-primary font-semibold">About</DialogTitle>
+                <DialogTitle className="font-display text-text-primary font-semibold">{t("about")}</DialogTitle>
                 <button
                   type="button"
                   onClick={onClose}
@@ -58,12 +60,10 @@ export function About({ open, onClose }: AboutProps) {
                 </button>
               </div>
               <div className="text-text-primary space-y-4 p-5 text-sm leading-6">
-                <p>
-                  本ツールでは向聴(シャンテン)数や受け入れ枚数、一人麻雀の聴牌確率・和了確率・点数期待値を計算できます。確率・期待値計算では一人麻雀をマルコフ決定過程でモデル化し、モンテカルロ法ではなく動的計画法によって正確な値を計算します。
-                </p>
+                <p>{t("aboutDescription")}</p>
                 <dl className="space-y-2">
                   <div>
-                    <dt>アルゴリズム解説</dt>
+                    <dt>{t("algorithm")}</dt>
                     <dd>
                       <Link
                         href={import.meta.env.VITE_ALGORITHM_REFERENCE_URL}
@@ -74,7 +74,7 @@ export function About({ open, onClose }: AboutProps) {
                     </dd>
                   </div>
                   <div>
-                    <dt>牌画像</dt>
+                    <dt>{t("tileImages")}</dt>
                     <dd>
                       <Link
                         href={import.meta.env.VITE_TILE_IMAGE_SOURCE_URL}

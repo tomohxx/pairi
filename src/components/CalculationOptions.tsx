@@ -10,13 +10,7 @@ import {
 } from "@headlessui/react";
 import { HiChevronUpDown, HiQuestionMarkCircle } from "react-icons/hi2";
 import type { WindType } from "../lib/types";
-
-const winds: { label: string; value: WindType }[] = [
-  { label: "東", value: "east" },
-  { label: "南", value: "south" },
-  { label: "西", value: "west" },
-  { label: "北", value: "north" },
-];
+import { useTranslation } from "react-i18next";
 
 const turns = Array.from({ length: 18 }, (_, value) => value + 1);
 
@@ -63,36 +57,32 @@ export function CalculationOptions({
   onTMaxChange,
   onNumNukidoraChange,
 }: CalculationOptionsProps) {
+  const { t } = useTranslation();
   return (
     <div className="text-text-primary flex min-w-0 flex-col">
       <div className="shrink-0 pb-3">
-        <h2 className="font-display text-text-primary font-semibold">設定</h2>
+        <h2 className="font-display text-text-primary font-semibold">{t("settings")}</h2>
       </div>
 
       <div className="grid grid-cols-2 gap-1">
-        <ToggleButton label="赤ドラ" enabled={useRed} onChange={onRedDoraChange} />
-        <ToggleButton label="三人麻雀" enabled={threePlayer} onChange={onThreePlayerChange} />
+        <ToggleButton label={t("redDora")} enabled={useRed} onChange={onRedDoraChange} />
+        <ToggleButton label={t("threePlayer")} enabled={threePlayer} onChange={onThreePlayerChange} />
         <ToggleButton
-          label="四枚使い七対子"
+          label={t("fourTileSevenPairs")}
           enabled={fourTileSevenPairs}
           onChange={onFourTileSevenPairsChange}
-          helpText="四枚使い七対子を有効にするか選択します。この設定は期待値計算に反映されません。"
+          helpText={t("fourTileSevenPairsHelp")}
         />
         <ToggleButton
-          label="向聴戻し・手変わり"
+          label={t("useExtra")}
           enabled={useExtra}
           onChange={onUseExtraChange}
-          helpText="期待値計算中に向聴戻し・手変わりを有効にするか選択します。向聴数が大きい手牌の場合、計算に時間がかかる可能性があります。エラーが発生する場合はこの設定を無効にしてください。"
+          helpText={t("useExtraHelp")}
         />
-        <ToggleButton
-          label="立直"
-          enabled={riichi}
-          onChange={onRiichiChange}
-          helpText="期待値計算中の和了役に立直を追加するか選択します。向聴戻し・手変わりが有効の場合この設定を有効にすると誤った計算結果が出力される可能性があります。"
-        />
+        <ToggleButton label={t("riichi")} enabled={riichi} onChange={onRiichiChange} helpText={t("riichiHelp")} />
       </div>
-      <WindButtonGroup label="自風" value={seatWind} onChange={onSeatWindChange} />
-      <WindButtonGroup label="場風" value={roundWind} onChange={onRoundWindChange} />
+      <WindButtonGroup label={t("seatWind")} value={seatWind} onChange={onSeatWindChange} />
+      <WindButtonGroup label={t("roundWind")} value={roundWind} onChange={onRoundWindChange} />
       <TurnListbox value={tMax} onChange={onTMaxChange} />
       {threePlayer ? (
         <NukidoraListbox value={numNukidora} maxValue={maxNumNukidora} onChange={onNumNukidoraChange} />
@@ -133,6 +123,14 @@ type WindButtonGroupProps = {
 };
 
 function WindButtonGroup({ label, value, onChange }: WindButtonGroupProps) {
+  const { t } = useTranslation();
+  const winds: { label: string; value: WindType }[] = [
+    { label: t("windShort.east"), value: "east" },
+    { label: t("windShort.south"), value: "south" },
+    { label: t("windShort.west"), value: "west" },
+    { label: t("windShort.north"), value: "north" },
+  ];
+
   return (
     <div className="grid grid-cols-2 gap-1 px-1 py-1 sm:px-3">
       <span>{label}</span>
@@ -164,16 +162,17 @@ type TurnListboxProps = {
 };
 
 function TurnListbox({ value, onChange }: TurnListboxProps) {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-2 items-center gap-1 px-1 py-1 sm:px-3">
       <div className="flex items-center gap-1">
-        <span>最終巡目</span>
-        <HelpPopover>選択した巡目を最終巡目として期待値を計算します。</HelpPopover>
+        <span>{t("finalTurn")}</span>
+        <HelpPopover>{t("finalTurnHelp")}</HelpPopover>
       </div>
       <Listbox value={value} onChange={onChange}>
         <div className="relative">
           <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-primary hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
-            <span>{value}巡目</span>
+            <span>{t("turn", { turn: value })}</span>
             <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-2 size-4" />
           </ListboxButton>
           <ListboxOptions className="bg-bg-primary border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
@@ -183,7 +182,7 @@ function TurnListbox({ value, onChange }: TurnListboxProps) {
                 value={turn}
                 className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-teal-400 focus:text-zinc-950 focus:hover:bg-teal-400 focus:hover:text-zinc-950 data-selected:bg-teal-400 data-selected:text-zinc-950 data-selected:hover:bg-teal-400 data-selected:hover:text-zinc-950"
               >
-                {turn}巡目
+                {t("turn", { turn })}
               </ListboxOption>
             ))}
           </ListboxOptions>
@@ -200,11 +199,12 @@ type NukidoraListboxProps = {
 };
 
 function NukidoraListbox({ value, maxValue, onChange }: NukidoraListboxProps) {
+  const { t } = useTranslation();
   const nukidoraCounts = Array.from({ length: maxValue + 1 }, (_, count) => count);
 
   return (
     <div className="grid grid-cols-2 items-center gap-1 px-1 py-1 sm:px-3">
-      <span>抜きドラ</span>
+      <span>{t("nukidora")}</span>
       <Listbox value={value} onChange={onChange}>
         <div className="relative">
           <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-primary hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
