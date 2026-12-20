@@ -3,6 +3,8 @@
   "pageTitle": "Mahjong Tile Efficiency | Shanten, Ukeire, and Expected Score",
   "history": "History",
   "menu": "Menu",
+  "lightTheme": "Light theme",
+  "darkTheme": "Dark theme",
   "about": "About",
   "emptyHistory": "No calculation history",
   "aboutDescription": "This tool calculates shanten, the number of useful tiles (ukeire), tenpai and win probabilities, and expected score in solo riichi mahjong. It models solo play as a Markov decision process and uses dynamic programming rather than Monte Carlo simulation to calculate exact probabilities and expected scores.",

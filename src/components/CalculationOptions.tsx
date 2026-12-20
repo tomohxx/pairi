@@ -108,9 +108,9 @@ export function ToggleButton({ label, enabled, helpText, onChange }: ToggleButto
       <Switch
         checked={enabled}
         onChange={onChange}
-        className="group bg-bg-disabled relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none data-checked:bg-teal-400"
+        className="group bg-bg-switch-off relative h-5 w-9 shrink-0 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none data-checked:bg-accent"
       >
-        <span className="bg-bg-selected absolute top-0.5 left-0.5 size-4 rounded-full transition-transform group-data-checked:translate-x-4" />
+        <span className="absolute top-0.5 left-0.5 size-4 rounded-full bg-zinc-100 transition-transform group-data-checked:translate-x-4" />
       </Switch>
     </div>
   );
@@ -133,12 +133,12 @@ function WindButtonGroup({ label, value, onChange }: WindButtonGroupProps) {
 
   return (
     <div className="grid grid-cols-2 gap-1 px-1 py-1 sm:px-3">
-      <span>{label}</span>
-      <div className="border-border-primary grid w-full grid-cols-4 overflow-hidden rounded border">
+      <span className="text-sm font-semibold">{label}</span>
+      <div className="border-border-primary grid w-full grid-cols-4 overflow-hidden rounded border light:shadow-sm">
         {winds.map((wind) => (
           <label
             key={wind.value}
-            className="text-text-primary hover:text-text-primary hover:bg-bg-hover border-border-primary relative flex h-6 cursor-pointer items-center justify-center border-r text-sm font-semibold transition-colors last:border-r-0 has-checked:bg-teal-400 has-checked:text-zinc-950 has-checked:hover:bg-teal-400 has-checked:hover:text-zinc-950 has-focus-visible:z-10 has-focus-visible:ring-2 has-focus-visible:ring-teal-400"
+            className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-6 cursor-pointer items-center justify-center border-r text-sm font-semibold transition-colors last:border-r-0 has-checked:bg-accent has-checked:text-zinc-950 has-checked:hover:bg-accent has-checked:hover:text-zinc-950 has-focus-visible:z-10 has-focus-visible:ring-2 has-focus-visible:ring-accent"
           >
             <input
               type="radio"
@@ -166,21 +166,21 @@ function TurnListbox({ value, onChange }: TurnListboxProps) {
   return (
     <div className="grid grid-cols-2 items-center gap-1 px-1 py-1 sm:px-3">
       <div className="flex items-center gap-1">
-        <span>{t("finalTurn")}</span>
+        <span className="text-sm font-semibold">{t("finalTurn")}</span>
         <HelpPopover>{t("finalTurnHelp")}</HelpPopover>
       </div>
       <Listbox value={value} onChange={onChange}>
         <div className="relative">
-          <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-primary hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
+          <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
             <span>{t("turn", { turn: value })}</span>
             <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-2 size-4" />
           </ListboxButton>
-          <ListboxOptions className="bg-bg-primary border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
+          <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
             {turns.map((turn) => (
               <ListboxOption
                 key={turn}
                 value={turn}
-                className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-teal-400 focus:text-zinc-950 focus:hover:bg-teal-400 focus:hover:text-zinc-950 data-selected:bg-teal-400 data-selected:text-zinc-950 data-selected:hover:bg-teal-400 data-selected:hover:text-zinc-950"
+                className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-accent focus:text-zinc-950 focus:hover:bg-accent focus:hover:text-zinc-950 data-selected:bg-accent data-selected:text-zinc-950 data-selected:hover:bg-accent data-selected:hover:text-zinc-950"
               >
                 {t("turn", { turn })}
               </ListboxOption>
@@ -204,19 +204,19 @@ function NukidoraListbox({ value, maxValue, onChange }: NukidoraListboxProps) {
 
   return (
     <div className="grid grid-cols-2 items-center gap-1 px-1 py-1 sm:px-3">
-      <span>{t("nukidora")}</span>
+      <span className="text-sm font-semibold">{t("nukidora")}</span>
       <Listbox value={value} onChange={onChange}>
         <div className="relative">
-          <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-primary hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
+          <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
             <span>{value}</span>
             <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-2 size-4" />
           </ListboxButton>
-          <ListboxOptions className="bg-bg-primary border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
+          <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
             {nukidoraCounts.map((count) => (
               <ListboxOption
                 key={count}
                 value={count}
-                className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-teal-400 focus:text-zinc-950 focus:hover:bg-teal-400 focus:hover:text-zinc-950 data-selected:bg-teal-400 data-selected:text-zinc-950 data-selected:hover:bg-teal-400 data-selected:hover:text-zinc-950"
+                className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-accent focus:text-zinc-950 focus:hover:bg-accent focus:hover:text-zinc-950 data-selected:bg-accent data-selected:text-zinc-950 data-selected:hover:bg-accent data-selected:hover:text-zinc-950"
               >
                 {count}
               </ListboxOption>
@@ -235,7 +235,7 @@ type HelpPopoverProps = {
 function HelpPopover({ children }: HelpPopoverProps) {
   return (
     <Popover className="shrink-0">
-      <PopoverButton className="text-text-muted hover:text-text-primary grid size-5 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:outline-none">
+      <PopoverButton className="text-text-muted hover:text-text-primary bg-bg-button hover:bg-bg-hover grid size-5 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
         <HiQuestionMarkCircle aria-hidden="true" className="size-4" />
       </PopoverButton>
       <PopoverPanel
