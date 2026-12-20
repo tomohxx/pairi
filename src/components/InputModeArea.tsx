@@ -1,13 +1,5 @@
 import type { InputMode } from "../lib/types";
-
-const inputModes: Array<{ id: InputMode; label: string }> = [
-  { id: "hand", label: "手牌" },
-  { id: "doraIndicator", label: "ドラ表示牌" },
-  { id: "pon", label: "ポン" },
-  { id: "chi", label: "チー" },
-  { id: "ankan", label: "暗槓" },
-  { id: "minkan", label: "明槓" },
-];
+import { useTranslation } from "react-i18next";
 
 type InputModeProps = {
   currentInputMode: InputMode;
@@ -30,6 +22,16 @@ export function InputModeArea({
   onInputModeChange,
   onClear,
 }: InputModeProps) {
+  const { t } = useTranslation();
+  const inputModes: Array<{ id: InputMode; label: string }> = [
+    { id: "hand", label: t("inputModes.hand") },
+    { id: "doraIndicator", label: t("inputModes.doraIndicator") },
+    { id: "pon", label: t("inputModes.pon") },
+    { id: "chi", label: t("inputModes.chi") },
+    { id: "ankan", label: t("inputModes.ankan") },
+    { id: "minkan", label: t("inputModes.minkan") },
+  ];
+
   return (
     <div className="flex flex-wrap gap-1">
       {inputModes.map((mode) => {
@@ -72,7 +74,7 @@ export function InputModeArea({
             : "text-text-disabled border-border-muted cursor-not-allowed"
         } `}
       >
-        クリア
+        {t("clear")}
       </button>
     </div>
   );

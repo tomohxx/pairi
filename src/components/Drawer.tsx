@@ -1,6 +1,7 @@
 import { Dialog, DialogPanel, DialogTitle, Transition, TransitionChild } from "@headlessui/react";
 import type { ReactNode } from "react";
 import { IoClose } from "react-icons/io5";
+import { useTranslation } from "react-i18next";
 
 type DrawerProps = {
   open: boolean;
@@ -9,6 +10,7 @@ type DrawerProps = {
 };
 
 export function Drawer({ open, onClose, children }: DrawerProps) {
+  const { t } = useTranslation();
   return (
     <Transition show={open}>
       <Dialog onClose={onClose} className="relative z-50">
@@ -34,7 +36,7 @@ export function Drawer({ open, onClose, children }: DrawerProps) {
           >
             <DialogPanel className="border-border-primary bg-bg-primary flex max-h-[90svh] w-full flex-col rounded-t-lg border shadow-2xl sm:h-full sm:max-h-none sm:max-w-xl sm:rounded-none sm:border-y-0 sm:border-r-0 lg:max-w-2xl">
               <div className="border-border-muted flex h-14 shrink-0 items-center justify-between border-b px-4">
-                <DialogTitle className="font-display text-text-primary font-semibold">履歴</DialogTitle>
+                <DialogTitle className="font-display text-text-primary font-semibold">{t("history")}</DialogTitle>
                 <button
                   type="button"
                   onClick={onClose}
