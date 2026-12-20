@@ -50,7 +50,7 @@ export function About({ open, onClose }: AboutProps) {
           >
             <DialogPanel className="border-border-primary bg-bg-primary flex max-h-[calc(100svh-2rem)] w-full max-w-lg flex-col overflow-y-auto rounded-lg border shadow-2xl">
               <div className="border-border-muted flex min-h-14 shrink-0 items-center justify-between border-b px-4">
-                <DialogTitle className="font-display text-text-primary font-semibold">About</DialogTitle>
+                <DialogTitle className="font-display text-text-primary font-semibold">{t("about")}</DialogTitle>
                 <button
                   type="button"
                   onClick={onClose}
