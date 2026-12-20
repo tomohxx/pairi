@@ -118,7 +118,7 @@ function SortableHeader({ column, label, numeric = false, sortState, onSort }: S
     direction === "ascending" ? HiChevronUp : direction === "descending" ? HiChevronDown : HiChevronUpDown;
 
   return (
-    <th className={`px-2 py-2 ${numeric ? "text-right" : "text-left"}`} aria-sort={direction ?? "none"}>
+    <th className={`px-2 py-2 ${numeric ? "text-right" : "text-left"}`}>
       <button
         type="button"
         onClick={() => onSort(column)}
@@ -127,7 +127,7 @@ function SortableHeader({ column, label, numeric = false, sortState, onSort }: S
         }`}
       >
         <span>{label}</span>
-        <SortIcon aria-hidden="true" className="size-4 shrink-0" />
+        <SortIcon className="size-4 shrink-0" />
       </button>
     </th>
   );
@@ -189,7 +189,7 @@ function ResultTable({ entry, open }: ResultTableProps) {
               <div className="relative">
                 <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary focus-visible:ring-accent light:shadow-sm relative flex h-7 w-24 items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none">
                   <span>{t("turn", { turn })}</span>
-                  <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-1 size-4" />
+                  <HiChevronUpDown className="text-text-muted absolute right-1 size-4" />
                 </ListboxButton>
                 <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
                   {Array.from({ length: entry.tMax + 1 }, (_, value) => (

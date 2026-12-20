@@ -294,7 +294,7 @@ function App() {
           data-autofocus
           className="border-border-primary bg-bg-primary text-text-primary flex flex-col items-center gap-3 rounded-lg border px-10 py-6 shadow-2xl"
         >
-          <ClipLoader aria-hidden="true" color="var(--color-accent)" size={28} />
+          <ClipLoader color="var(--color-accent)" size={28} />
           <DialogTitle className="text-sm font-semibold">{t("calculating")}</DialogTitle>
         </DialogPanel>
       </Dialog>

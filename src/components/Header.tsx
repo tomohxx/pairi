@@ -36,7 +36,7 @@ export function Header({ onHistoryOpen, onAboutOpen }: HeaderProps) {
             className="text-text-primary border-border-primary hover:border-border-selected grid size-9 place-items-center rounded border transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
           >
             <span className="sr-only">{t("menu")}</span>
-            <IoMenu aria-hidden="true" className="size-5" />
+            <IoMenu className="size-5" />
           </MenuButton>
           <MenuItems
             modal={false}

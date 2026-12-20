@@ -93,13 +93,13 @@ export function About({ open, onClose }: AboutProps) {
                     href={import.meta.env.VITE_GITHUB_REPOSITORY_URL}
                     className="text-text-primary bg-bg-button hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
-                    <FaGithub aria-hidden="true" className="size-5" />
+                    <FaGithub className="size-5" />
                   </Link>
                   <Link
                     href={import.meta.env.VITE_CONTACT_X_URL}
                     className="text-text-primary bg-bg-button hover:bg-bg-hover grid size-9 place-items-center rounded border border-transparent transition focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
                   >
-                    <FaXTwitter aria-hidden="true" className="size-5" />
+                    <FaXTwitter className="size-5" />
                   </Link>
                 </div>
               </footer>
