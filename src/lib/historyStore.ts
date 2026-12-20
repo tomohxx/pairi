@@ -82,11 +82,15 @@ export const subscribe = (listener: Listener) => {
   return () => listeners.delete(listener);
 };
 
+export const clearHistory = () => {
+  window.localStorage.removeItem(historyKey);
+  listeners.forEach((listener) => listener());
+};
+
 export const clearInvalidHistory = (snapshot: string | null, error: unknown) => {
   if (getSnapshot() !== snapshot) return;
   console.error("Invalid calculation history; clearing stored history.", error);
-  window.localStorage.removeItem(historyKey);
-  listeners.forEach((listener) => listener());
+  clearHistory();
 };
 
 export const addHistoryEntry = (entry: HistoryEntry) => {

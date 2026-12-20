@@ -17,6 +17,7 @@ import { WinProbResultEntry } from "./components/WinProbResultEntry";
 import { DoraIndicatorsArea } from "./components/DoraIndicatorsArea";
 import { createWinProbRequest, execWinProbApi } from "./lib/winProbApi";
 import { useHistory } from "./hooks/useHistory";
+import { clearHistory } from "./lib/historyStore";
 
 const removeTile = (tiles: Tile[], targetTile: Tile): Tile[] => {
   const targetIndex: number = tiles.findIndex(
@@ -297,7 +298,12 @@ function App() {
           <DialogTitle className="text-sm font-semibold">{t("calculating")}</DialogTitle>
         </DialogPanel>
       </Dialog>
-      <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
+      <Drawer
+        open={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        onDelete={clearHistory}
+        canDelete={history.length > 0}
+      >
         <div className="flex flex-col-reverse gap-5">
           {history.length > 0 ? (
             history.map((entry, index) => (
