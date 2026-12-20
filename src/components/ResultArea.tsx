@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { calcPairi1, calcPairi2 } from "../../wasm/pkg/wasm";
 import type { Tile } from "../lib/types";
 import { TileImage } from "./TileImage";
@@ -58,33 +57,13 @@ function PairiRow({ discardTileId, waitTileCount, waitTileIds }: PairiRowProps) 
 }
 
 export function ResultArea({ pairiArray, tileLimits, numMelds, fourTileSevenPairs, pairiMode }: ResultAreaProps) {
-  let shanten: number;
-  let rows: ReactNode;
+  let result: PairiResult1 | PairiResult2;
 
   try {
-    if (pairiMode === 1) {
-      const result = calcPairi1(pairiArray, tileLimits, numMelds, fourTileSevenPairs, true) as PairiResult1;
-
-      shanten = result[0];
-      rows = <PairiRow waitTileCount={result[1]} waitTileIds={result[2]} />;
-    } else {
-      const result = calcPairi2(pairiArray, tileLimits, numMelds, fourTileSevenPairs, true) as PairiResult2;
-
-      shanten = result[0];
-      rows =
-        result[1].length > 0 ? (
-          <div className="space-y-2">
-            {result[1].map(([discardTileId, waitTileCount, waitTileIds]) => (
-              <PairiRow
-                key={discardTileId}
-                discardTileId={discardTileId}
-                waitTileCount={waitTileCount}
-                waitTileIds={waitTileIds}
-              />
-            ))}
-          </div>
-        ) : null;
-    }
+    result =
+      pairiMode === 1
+        ? calcPairi1(pairiArray, tileLimits, numMelds, fourTileSevenPairs, true)
+        : calcPairi2(pairiArray, tileLimits, numMelds, fourTileSevenPairs, true);
   } catch {
     return (
       <section className="text-text-primary flex self-start">
@@ -93,10 +72,26 @@ export function ResultArea({ pairiArray, tileLimits, numMelds, fourTileSevenPair
     );
   }
 
+  const rows =
+    pairiMode === 1 ? (
+      <PairiRow waitTileCount={result[1] as PairiResult1[1]} waitTileIds={result[2] as PairiResult1[2]} />
+    ) : (result[1] as PairiResult2[1]).length > 0 ? (
+      <div className="space-y-2">
+        {(result[1] as PairiResult2[1]).map(([discardTileId, waitTileCount, waitTileIds]: PairiResult2[1][number]) => (
+          <PairiRow
+            key={discardTileId}
+            discardTileId={discardTileId}
+            waitTileCount={waitTileCount}
+            waitTileIds={waitTileIds}
+          />
+        ))}
+      </div>
+    ) : null;
+
   return (
     <section className="text-text-primary flex w-full min-w-0 flex-col self-start">
       <div className="pb-3">
-        <h2 className="font-display text-text-primary font-semibold">{formatShanten(shanten)}</h2>
+        <h2 className="font-display text-text-primary font-semibold">{formatShanten(result[0])}</h2>
       </div>
 
       <div className="p-2">{rows}</div>
