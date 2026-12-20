@@ -1,11 +1,11 @@
-import { ClipLoader } from "react-spinners";
 import { useState } from "react";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from "@headlessui/react";
 import { HiChevronDown, HiChevronUp, HiChevronUpDown } from "react-icons/hi2";
-import type { Tile, HistoryEntry, WinProbResult } from "../lib/types";
+import type { HistoryEntry, WinProbResult } from "../lib/types";
 import { useTranslation } from "react-i18next";
 import { formatShanten } from "../lib/i18n";
 import { TileImage } from "./TileImage";
+import { fromApiTile } from "../lib/winProbApi";
 
 type SnapshotProps = {
   entry: HistoryEntry;
@@ -68,14 +68,6 @@ function Snapshot({ entry }: SnapshotProps) {
   );
 }
 
-const fromApiTile = (tile: string): Tile => {
-  return (
-    tile[0] === "r"
-      ? { suit: tile[2], index: 4, isRed: true }
-      : { suit: tile[1], index: Number(tile[0]) - 1, isRed: false }
-  ) as Tile;
-};
-
 const formatProb = (prob: number): string => (prob * 100).toFixed(1);
 const formatScore = (score: number): string => score.toFixed(1);
 const formatElapsed = (microseconds: number): string => (microseconds / 1000).toFixed(1);
@@ -126,16 +118,16 @@ function SortableHeader({ column, label, numeric = false, sortState, onSort }: S
     direction === "ascending" ? HiChevronUp : direction === "descending" ? HiChevronDown : HiChevronUpDown;
 
   return (
-    <th className={`px-2 py-2 ${numeric ? "text-right" : "text-left"}`} aria-sort={direction ?? "none"}>
+    <th className={`px-2 py-2 ${numeric ? "text-right" : "text-left"}`}>
       <button
         type="button"
         onClick={() => onSort(column)}
-        className={`hover:text-text-primary inline-flex items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none ${
+        className={`hover:text-text-primary focus-visible:ring-accent inline-flex items-center gap-1 rounded-sm focus-visible:ring-2 focus-visible:outline-none ${
           direction ? "text-accent" : "text-text-muted"
         }`}
       >
         <span>{label}</span>
-        <SortIcon aria-hidden="true" className="size-4 shrink-0" />
+        <SortIcon className="size-4 shrink-0" />
       </button>
     </th>
   );
@@ -170,7 +162,7 @@ function ResultTable({ entry, open }: ResultTableProps) {
 
   return (
     <details open={open} className="group">
-      <summary className="text-text-primary cursor-pointer text-sm font-semibold marker:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
+      <summary className="text-text-primary marker:text-accent focus-visible:ring-accent cursor-pointer text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none">
         {t("calculationResults")}
       </summary>
 
@@ -195,16 +187,16 @@ function ResultTable({ entry, open }: ResultTableProps) {
           <div className="flex items-center gap-1">
             <Listbox value={turn} onChange={setTurn}>
               <div className="relative">
-                <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-24 items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
+                <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary focus-visible:ring-accent light:shadow-sm relative flex h-7 w-24 items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none">
                   <span>{t("turn", { turn })}</span>
-                  <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-1 size-4" />
+                  <HiChevronUpDown className="text-text-muted absolute right-1 size-4" />
                 </ListboxButton>
                 <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
                   {Array.from({ length: entry.tMax + 1 }, (_, value) => (
                     <ListboxOption
                       key={value}
                       value={value}
-                      className="text-text-primary hover:text-text-primary hover:bg-bg-hover cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:bg-accent focus:text-zinc-950 focus:hover:bg-accent focus:hover:text-zinc-950 data-selected:bg-accent data-selected:text-zinc-950 data-selected:hover:bg-accent data-selected:hover:text-zinc-950"
+                      className="text-text-primary hover:text-text-primary hover:bg-bg-hover focus:bg-accent focus:hover:bg-accent data-selected:bg-accent data-selected:hover:bg-accent cursor-pointer px-2 py-1 text-center text-sm font-semibold transition-colors focus:text-zinc-950 focus:hover:text-zinc-950 data-selected:text-zinc-950 data-selected:hover:text-zinc-950"
                     >
                       {t("turn", { turn: value })}
                     </ListboxOption>
@@ -281,16 +273,7 @@ export function WinProbResultEntry({ entry, isLatest }: WinProbResultEntryProps)
   return (
     <article className="border-border-muted space-y-4 border-b pb-5 last:border-b-0 last:pb-0">
       <Snapshot entry={entry} />
-
-      {entry.status === "pending" ? (
-        <div className="text-text-primary flex min-h-36 flex-col items-center justify-center gap-3 text-sm">
-          <ClipLoader color="var(--color-accent)" size={28} />
-          <p>{t("calculating")}</p>
-        </div>
-      ) : null}
-
       {entry.status === "error" ? <p className="text-error text-sm">{t("error")}</p> : null}
-
       {entry.status === "success" ? <ResultTable entry={entry} open={isLatest} /> : null}
     </article>
   );

@@ -87,9 +87,6 @@ export type HistoryEntry = {
   createdAt: string;
 } & (
   | {
-      status: "pending";
-    }
-  | {
       status: "success";
       completedAt: string;
       result: WinProbResponse;

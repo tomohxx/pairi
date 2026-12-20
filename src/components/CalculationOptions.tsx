@@ -173,7 +173,7 @@ function TurnListbox({ value, onChange }: TurnListboxProps) {
         <div className="relative">
           <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
             <span>{t("turn", { turn: value })}</span>
-            <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-2 size-4" />
+            <HiChevronUpDown className="text-text-muted absolute right-2 size-4" />
           </ListboxButton>
           <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
             {turns.map((turn) => (
@@ -209,7 +209,7 @@ function NukidoraListbox({ value, maxValue, onChange }: NukidoraListboxProps) {
         <div className="relative">
           <ListboxButton className="text-text-primary hover:text-text-primary bg-bg-button hover:bg-bg-hover border-border-primary relative flex h-7 w-full items-center justify-center rounded border px-2 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none light:shadow-sm">
             <span>{value}</span>
-            <HiChevronUpDown aria-hidden="true" className="text-text-muted absolute right-2 size-4" />
+            <HiChevronUpDown className="text-text-muted absolute right-2 size-4" />
           </ListboxButton>
           <ListboxOptions className="bg-bg-button border-border-primary absolute right-0 z-20 mt-1 max-h-52 w-full overflow-y-auto rounded border py-1 shadow-xl focus:outline-none">
             {nukidoraCounts.map((count) => (
@@ -236,7 +236,7 @@ function HelpPopover({ children }: HelpPopoverProps) {
   return (
     <Popover className="shrink-0">
       <PopoverButton className="text-text-muted hover:text-text-primary bg-bg-button hover:bg-bg-hover grid size-5 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none">
-        <HiQuestionMarkCircle aria-hidden="true" className="size-4" />
+        <HiQuestionMarkCircle className="size-4" />
       </PopoverButton>
       <PopoverPanel
         anchor="bottom start"

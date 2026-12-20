@@ -1,6 +1,14 @@
 import type { Tile, HandState, WindType, WinProbRequest, WinProbResponse } from "./types";
 
-const toApiTile = (tile: Tile): string => `${tile.isRed ? "r" : ""}${tile.index + 1}${tile.suit}`;
+export const toApiTile = (tile: Tile): string => `${tile.isRed ? "r" : ""}${tile.index + 1}${tile.suit}`;
+
+export const fromApiTile = (tile: string): Tile => {
+  return (
+    tile[0] === "r"
+      ? { suit: tile[2], index: 4, isRed: true }
+      : { suit: tile[1], index: Number(tile[0]) - 1, isRed: false }
+  ) as Tile;
+};
 
 export const createWinProbRequest = (
   handState: HandState,

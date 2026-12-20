@@ -1,9 +1,11 @@
 import { useState, useReducer } from "react";
+import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { useTranslation } from "react-i18next";
+import { ClipLoader } from "react-spinners";
 import { InputTileArea } from "./components/InputTileArea";
 import { DisplayArea } from "./components/DisplayArea";
 import { CalculationOptions } from "./components/CalculationOptions";
-import type { InputMode, Tile, Meld, HandState, Action, WindType } from "./lib/types";
+import type { InputMode, Tile, Meld, HandState, Action, WindType, WinProbResponse } from "./lib/types";
 import { InputModeArea } from "./components/InputModeArea";
 import { ResultArea } from "./components/ResultArea";
 import { TileCounts } from "./lib/tileCounts";
@@ -15,6 +17,7 @@ import { WinProbResultEntry } from "./components/WinProbResultEntry";
 import { DoraIndicatorsArea } from "./components/DoraIndicatorsArea";
 import { createWinProbRequest, execWinProbApi } from "./lib/winProbApi";
 import { useHistory } from "./hooks/useHistory";
+import { clearHistory } from "./lib/historyStore";
 
 const removeTile = (tiles: Tile[], targetTile: Tile): Tile[] => {
   const targetIndex: number = tiles.findIndex(
@@ -75,7 +78,8 @@ function App() {
   const [roundWind, setRoundWind] = useState<WindType>("east");
   const [tMax, setTMax] = useState<number>(18);
   const [numNukidora, setNumNukidora] = useState<number>(0);
-  const [history, addHistoryEntry, succeedHistoryEntry, failHistoryEntry] = useHistory();
+  const [history, addHistoryEntry] = useHistory();
+  const [isCalculating, setIsCalculating] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const [isAboutOpen, setIsAboutOpen] = useState<boolean>(false);
 
@@ -87,9 +91,7 @@ function App() {
   const canClear = handState.tiles.length > 0 || handState.melds.length > 0 || doraIndicators.length > 0;
   const remainder = handState.tiles.length % 3;
   const pairiMode: null | 1 | 2 = remainder === 0 ? null : remainder === 1 ? 1 : 2;
-  const hasPendingHistoryEntry = history.some((entry) => entry.status === "pending");
-  const canCalcExpectation =
-    handState.tiles.length + handState.melds.length * 3 === MAX_TILE_COUNT && !hasPendingHistoryEntry;
+  const canCalcExpectation = handState.tiles.length + handState.melds.length * 3 === MAX_TILE_COUNT && !isCalculating;
 
   const clearHandState = (): void => {
     dispatch({ type: "clear" });
@@ -121,7 +123,8 @@ function App() {
       threePlayer ? numNukidora : undefined,
     );
 
-    const id = addHistoryEntry({
+    const snapshot = {
+      id: crypto.randomUUID(),
       handState,
       seatWind: request.seatWind,
       roundWind: request.roundWind,
@@ -132,8 +135,10 @@ function App() {
       useExtra: request.useExtra,
       threePlayer,
       numNukidora: request.numNukidora,
-    });
-    setIsDrawerOpen(true);
+      createdAt: new Date().toISOString(),
+    };
+
+    setIsCalculating(true);
 
     void (async () => {
       const controller = new AbortController();
@@ -144,13 +149,23 @@ function App() {
         Number(import.meta.env.VITE_REQUEST_TIMEOUT),
       );
 
+      const saveResult = (result?: WinProbResponse): void => {
+        const entry = {
+          ...snapshot,
+          completedAt: new Date().toISOString(),
+        };
+        addHistoryEntry(result ? { ...entry, status: "success", result } : { ...entry, status: "error" });
+      };
+
       try {
         const result = await execWinProbApi(request, controller.signal);
-        succeedHistoryEntry(id, result);
+        saveResult(result);
       } catch {
-        failHistoryEntry(id);
+        saveResult();
       } finally {
         window.clearTimeout(timeoutId);
+        setIsCalculating(false);
+        setIsDrawerOpen(true);
       }
     })();
   };
@@ -269,7 +284,26 @@ function App() {
         </section>
       </main>
 
-      <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
+      <Dialog
+        open={isCalculating}
+        onClose={() => {}}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      >
+        <DialogPanel
+          tabIndex={-1}
+          data-autofocus
+          className="border-border-primary bg-bg-primary text-text-primary flex flex-col items-center gap-3 rounded-lg border px-10 py-6 shadow-2xl"
+        >
+          <ClipLoader color="var(--color-accent)" size={28} />
+          <DialogTitle className="text-sm font-semibold">{t("calculating")}</DialogTitle>
+        </DialogPanel>
+      </Dialog>
+      <Drawer
+        open={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        onDelete={clearHistory}
+        canDelete={history.length > 0}
+      >
         <div className="flex flex-col-reverse gap-5">
           {history.length > 0 ? (
             history.map((entry, index) => (
