@@ -146,7 +146,7 @@ function ResultTable({ entry, open }: ResultTableProps) {
   const handleSort = (column: SortColumn) => {
     setSortState((current) => ({
       column,
-      direction: current?.column === column && current.direction === "ascending" ? "descending" : "ascending",
+      direction: current?.column === column && current.direction === "descending" ? "ascending" : "descending",
     }));
   };
 
